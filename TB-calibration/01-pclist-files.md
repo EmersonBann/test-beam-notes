@@ -40,7 +40,9 @@ It writes two files per input file:
 
 ### 2. Which pclist samples the current calibration used
 
-From the data definitions wiki (pclist/pcstoplist section). One pclist + one pcliststop definition per sample:
+From the data definitions wiki (pclist/pcstoplist section). 
+
+One pclist + one pcliststop definition per sample:
 
 | Sample | pclist definition |
 |---|---|
@@ -142,7 +144,17 @@ for E in 3a 3b 3c 3d 3e; do samweb count-definition-files artdaq_testbeam_detect
 samweb count-definition-files artdaq_testbeam_detector_activity_period4_R21-07-27-testbeam-production.a
 ```
 
--> 16732; 10560, 638, 337, 1410, 4296; 21910.
+Results:
+
+Period 2: 16732 files
+Period 3:
+	a: 10560
+	b: 638
+    c: 337
+    d: 1410
+    e: 4296
+    f: 21910
+Period 4: 21910
 
 #### 5b. Which subruns have no pclist
 
