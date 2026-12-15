@@ -147,13 +147,15 @@ samweb count-definition-files artdaq_testbeam_detector_activity_period4_R21-07-2
 Results:
 
 Period 2: 16732 files
+
 Period 3:
-	a: 10560
-	b: 638
-    c: 337
-    d: 1410
-    e: 4296
-    f: 21910
+- a: 10560
+- b: 638
+- c: 337
+- d: 1410
+- e: 4296
+- f: 21910
+	
 Period 4: 21910
 
 #### 5b. Which subruns have no pclist
