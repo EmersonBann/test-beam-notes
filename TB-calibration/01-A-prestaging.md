@@ -92,8 +92,8 @@ cache_state.py -d $DEF_P4_ARTDAQ
 
 ### Run log
 
-|Date|Host|tmux session|SAM project|Log|Status|
-|---|---|---|---|---|---|
+|Date|Host|tmux session|Log|Status|
+|---|---|---|---|---|
 |2026-12-15|novagpvm06|prestage-p4|prestage/p4-prestage-2026-12-15.log|complete|
 
 ### 4. After
