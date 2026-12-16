@@ -113,6 +113,55 @@ cache_state.py -d artdaq_testbeam_detector_activity_period4_R21-07-27-testbeam-p
 2879/2879 [------------------------>] [0:00:05]
 ```
 
+### 5. Saving file info from SAM
+
+16 December 2026
+
+Done before losing samweb access for the day.
+
+```
+source /exp/nova/app/users/$USER/tb-recalib/setup.sh
+mkdir -p $LOGS/checks/test-subruns
+cd $LOGS/checks/test-subruns
+
+# check the P4 pcliststop definition name
+samweb describe-definition prod_pcliststop_R23-04-05-testbeam-production.a_testbeam_ddactivity1_period4_v1 | head -3
+
+# full file lists
+samweb list-definition-files $DEF_P4_ARTDAQ > p4-artdaq-files.txt
+samweb list-definition-files $DEF_P4_PCLIST > p4-pclist-files.txt
+samweb list-definition-files prod_pcliststop_R23-04-05-testbeam-production.a_testbeam_ddactivity1_period4_v1 > p4-pcliststop-files.txt
+
+# test subruns: every 500th artdaq file
+awk 'NR%500==1' p4-artdaq-files.txt > test-artdaq.txt
+
+# metadata + location of each test artdaq file and its old pclist + pcliststop
+while read F; do
+  S=${F%%_ddactivity1*}
+  for G in $F $(grep "^$S" p4-pclist-files.txt) $(grep "^$S" p4-pcliststop-files.txt); do
+    echo "== $G"
+    samweb get-metadata $G
+    samweb locate-file $G
+  done
+done < test-artdaq.txt 2>&1 | tee test-subruns-metadata-$(date +%F).txt
+```
+
+Checks:
+
+Claude wrote these commands: 
+```
+grep -c "^== " test-subruns-metadata-2026-12-16.txt                      # 132 (44 x 3)
+grep "^== " test-subruns-metadata-2026-12-16.txt | grep -c pcliststop    # 44
+sed 's/_ddactivity1.*//' test-artdaq.txt | sort | sed -n '1p;$p'          # test range
+sed 's/_s.*//' test-artdaq.txt | sort -u | wc -l                          # distinct runs
+sed 's/_ddactivity1.*//' p4-artdaq-files.txt | sort | sed -n '1p;$p'      # full P4 range
+```
+
+- 44 test subruns, each in a different run, each with exactly one old pclist and one old pcliststop (132 files in the metadata file)
+- Test subruns cover runs 101578 to 102028. Full P4 is 101577 to 102051
+- `locate-file` gives the `/pnfs` directory, so test runs can be run locally 
+- See `01-B-fcl-test.md`
+
 ### Notes / to-do
 
 - Re-run `cache_state.py` just before submitting the jobs
